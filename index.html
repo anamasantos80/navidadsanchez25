@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Navidad 2025 - Amigo Secreto</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #f7f3ff;
+            padding: 40px;
+        }
+        h1 {
+            color: #8b0037;
+        }
+        button {
+            display: block;
+            width: 250px;
+            margin: 10px auto;
+            padding: 12px;
+            font-size: 18px;
+            background: #d62828;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #b71c1c;
+        }
+        #resultado {
+            margin-top: 30px;
+            font-size: 22px;
+            color: #003049;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎄 Amigo Secreto – Navidad 2025 🎁</h1>
+
+<p>Haz clic en tu nombre para ver tu Amigo Secreto:</p>
+
+<div id="botones"></div>
+
+<p id="resultado"></p>
+
+<script>
+    const participantes = [
+        "Anita",
+        "Richie",
+        "Juli",
+        "Pedrito",
+        "Abuelita Miryam",
+        "Lili",
+        "Octavio",
+        "Samu",
+        "Juan K",
+        "Fran",
+        "Tim",
+        "Oli",
+        "Andrew"
+    ];
+
+    // Se clona la lista para asignaciones
+    let disponibles = [...participantes];
+
+    // Asignaciones finales
+    let asignaciones = {};
+
+    // Mezcla aleatoria
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    // Generar asignaciones SIN repetidos y sin que alguien se auto-asigne
+    function generarAsignaciones() {
+        let valid = false;
+
+        while (!valid) {
+            disponibles = [...participantes];
+            shuffle(disponibles);
+            valid = true;
+            asignaciones = {};
+
+            for (let i = 0; i < participantes.length; i++) {
+                if (participantes[i] === disponibles[i]) {
+                    valid = false; 
+                    break;
+                }
+                asignaciones[participantes[i]] = disponibles[i];
+            }
+        }
+        
+        // *** SOLO TÚ PUEDES VER TODO EL JUEGO ***
+        console.log("ASIGNACIONES COMPLETAS (Privado para ti):");
+        console.log(asignaciones);
+    }
+
+    generarAsignaciones();
+
+    const contenedor = document.getElementById("botones");
+
+    participantes.forEach(nombre => {
+        let btn = document.createElement("button");
+        btn.textContent = nombre;
+        btn.onclick = () => {
+            document.getElementById("resultado").innerHTML =
+                `✨ <b>${nombre}</b>, tu Amigo Secreto es: <br><br> 🎁 <b>${asignaciones[nombre]}</b>`;
+        };
+        contenedor.appendChild(btn);
+    });
+</script>
+
+</body>
+</html>
+
